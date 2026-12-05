@@ -3,119 +3,880 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>部署测试页</title>
+<title>EP电梯 · 迷你世界高端电梯品牌 | 安装预约</title>
 <style>
-  :root {
-    --bg: #0f1115;
-    --card: #1a1d24;
-    --border: #2b303b;
-    --text: #e8eaed;
-    --muted: #9aa0aa;
-    --accent: #4ade80;
-    --accent-soft: rgba(74, 222, 128, 0.12);
+  :root{
+    --bg:#07090b;
+    --panel:#0e1216;
+    --panel2:#12171c;
+    --gold:#d8b25f;
+    --gold-lt:#f6e6b8;
+    --gold-dk:#8d6c2c;
+    --text:#eae7e0;
+    --muted:#918d84;
+    --line:rgba(216,178,95,.22);
+    --line-strong:rgba(216,178,95,.55);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(1200px 600px at 50% -10%, #1b2430 0%, var(--bg) 60%);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    padding: 24px;
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 520px at 12% 4%,rgba(216,178,95,.10),transparent 62%),
+      radial-gradient(760px 520px at 88% 58%,rgba(216,178,95,.07),transparent 60%),
+      linear-gradient(180deg,#080a0c 0%,#050607 100%);
+    min-height:100vh;
+    overflow-x:hidden;
   }
-  .card {
-    width: 100%;
-    max-width: 620px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 40px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;
+    background-image:linear-gradient(rgba(216,178,95,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(216,178,95,.045) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(180deg,#000,transparent 78%);
   }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid rgba(74,222,128,.3);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 600;
+  .serif{font-family:"Songti SC","Noto Serif SC","SimSun",serif}
+  .gold-text{background:linear-gradient(100deg,#f8ecc8 0%,#d8b25f 42%,#a8802f 72%,#f2dfa8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:sticky;top:0;z-index:50;height:84px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 clamp(20px,5vw,80px);
+    background:rgba(6,8,10,.82);backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
   }
-  .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(74,222,128,.15);
-    animation: pulse 2s infinite;
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+  .logo-tile{
+    width:52px;height:52px;flex:none;border-radius:11px;background:#fff;
+    border:1px solid var(--gold);padding:5px;
+    box-shadow:0 0 0 3px rgba(216,178,95,.09),0 6px 20px rgba(0,0,0,.55);
+    display:grid;place-items:center;overflow:hidden;
   }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
-  h1 { font-size: 30px; margin: 24px 0 10px; letter-spacing: -.5px; }
-  p.sub { color: var(--muted); line-height: 1.7; font-size: 15px; }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 28px;
+  .logo-tile img{width:100%;height:100%;object-fit:contain;display:block}
+  .brand-copy{display:flex;flex-direction:column;gap:3px;line-height:1.15}
+  .brand-copy b{
+    font-size:17px;font-weight:600;letter-spacing:.06em;
+    background:linear-gradient(90deg,#f6e6b8,#d8b25f);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .item {
-    background: rgba(255,255,255,.025);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
+  .brand-copy small{font-size:10px;letter-spacing:.28em;color:var(--muted);font-family:Georgia,serif}
+  .nav-actions{display:flex;align-items:center;gap:12px}
+  .nav-link{
+    text-decoration:none;font-size:13px;letter-spacing:.12em;padding:11px 20px;border-radius:4px;
+    transition:.25s ease;white-space:nowrap;
   }
-  .item .k { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .item .v { font-size: 14px; word-break: break-all; font-variant-numeric: tabular-nums; }
-  .full { grid-column: 1 / -1; }
-  .footer {
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+  .nav-link.ghost{color:var(--gold-lt);border:1px solid var(--line-strong)}
+  .nav-link.ghost:hover{background:rgba(216,178,95,.10);border-color:var(--gold)}
+  .nav-link.solid{
+    background:linear-gradient(120deg,#f2dfa8,#c99f43 55%,#8d6c2c);color:#100d07;font-weight:700;
+    box-shadow:0 4px 18px rgba(216,178,95,.18);
   }
-  @media (max-width: 520px) {
-    .card { padding: 28px 22px; }
-    .grid { grid-template-columns: 1fr; }
-    h1 { font-size: 24px; }
+  .nav-link.solid:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line-strong);color:var(--gold-lt);border-radius:4px;padding:8px 12px;font-size:18px}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;z-index:1;max-width:1240px;margin:0 auto;
+    min-height:calc(100vh - 84px);padding:60px clamp(20px,5vw,40px) 80px;
+    display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,5vw,80px);align-items:center;
   }
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+  .eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+  h1{font-size:clamp(42px,6vw,78px);line-height:1.16;font-weight:600;margin:22px 0 20px;letter-spacing:.02em}
+  .hero p.lead{font-size:clamp(15px,1.5vw,18px);line-height:2;color:#b8b4ac;max-width:560px}
+  .hero p.lead em{color:var(--gold-lt);font-style:normal}
+  .divider{display:flex;align-items:center;gap:14px;margin:34px 0}
+  .divider i{display:block;width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .divider span{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 30px;border-radius:4px;text-decoration:none;font-size:14px;letter-spacing:.1em;
+    transition:.28s ease;cursor:pointer;border:1px solid transparent;font-family:inherit;
+  }
+  .btn-main{background:linear-gradient(120deg,#f4e2ae,#cba04a 55%,#8b6927);color:#0d0a05;font-weight:700;box-shadow:0 10px 30px rgba(216,178,95,.18)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(216,178,95,.3)}
+  .btn-line{border-color:var(--line-strong);color:var(--gold-lt);background:rgba(216,178,95,.04)}
+  .btn-line:hover{background:rgba(216,178,95,.12);transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:38px;margin-top:48px;flex-wrap:wrap}
+  .hero-stats div span{display:block;font:600 30px Georgia,serif;color:var(--gold-lt)}
+  .hero-stats div small{font-size:11px;letter-spacing:.18em;color:var(--muted)}
+  .art{position:relative;display:grid;place-items:center;min-height:520px}
+  .art::before{
+    content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(216,178,95,.16),transparent 65%);filter:blur(24px);
+  }
+  .art svg{position:relative;width:min(100%,430px);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
+  .art .float-tag{
+    position:absolute;right:2%;top:14%;padding:10px 14px;border:1px solid var(--line-strong);
+    background:rgba(8,10,12,.86);backdrop-filter:blur(8px);font-size:11px;letter-spacing:.16em;color:var(--gold-lt);
+  }
+  .art .float-tag b{display:block;font:600 20px Georgia,serif;color:#fff;margin-top:4px}
+
+  /* ============ BLOCKS ============ */
+  section.block{position:relative;z-index:1;padding:100px clamp(20px,5vw,40px);max-width:1240px;margin:0 auto}
+  .sec-head{text-align:center;margin-bottom:58px}
+  .sec-head small{font-size:11px;letter-spacing:.34em;color:var(--gold)}
+  .sec-head h2{font-size:clamp(30px,4vw,46px);font-weight:600;margin:14px 0 16px;letter-spacing:.04em}
+  .sec-head p{color:var(--muted);font-size:14px;line-height:1.9;max-width:620px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);padding:34px 26px;position:relative;overflow:hidden;transition:.3s ease;
+  }
+  .card::after{content:"";position:absolute;left:0;top:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold-lt),var(--gold-dk));transition:.35s ease}
+  .card:hover{transform:translateY(-6px);border-color:var(--line-strong)}
+  .card:hover::after{width:100%}
+  .card .num{font:italic 600 34px Georgia,serif;color:rgba(216,178,95,.35)}
+  .card h3{font-size:18px;margin:18px 0 12px;font-weight:600;letter-spacing:.06em}
+  .card p{font-size:13px;line-height:1.9;color:var(--muted)}
+  .strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:rgba(216,178,95,.035);display:flex;justify-content:center;gap:clamp(24px,6vw,90px);
+    padding:26px 20px;flex-wrap:wrap;position:relative;z-index:1;
+  }
+  .strip div{text-align:center}
+  .strip b{display:block;font:600 26px Georgia,serif;color:var(--gold-lt)}
+  .strip small{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+
+  /* ============ BOOKING ============ */
+  .booking-wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:start}
+  .panel{
+    background:linear-gradient(150deg,rgba(20,25,30,.96),rgba(10,13,16,.98));
+    border:1px solid var(--line);padding:clamp(24px,3.5vw,42px);position:relative;
+  }
+  .panel::before{content:"";position:absolute;top:-1px;left:-1px;width:56px;height:56px;border-top:2px solid var(--gold);border-left:2px solid var(--gold)}
+  .panel h3{font-size:22px;margin-bottom:8px;font-weight:600;letter-spacing:.05em}
+  .panel .hint{font-size:12px;color:var(--muted);margin-bottom:30px;line-height:1.8}
+  .field{margin-bottom:24px}
+  .field > label{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;margin-bottom:12px;color:#d7d3ca}
+  .field > label em{font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--line-strong);padding:2px 7px}
+  .field input[type=text],.field select{
+    width:100%;background:#090c0e;border:1px solid var(--line);color:var(--text);
+    padding:14px 16px;font-size:14px;border-radius:3px;outline:none;font-family:inherit;transition:.2s;
+  }
+  .field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,178,95,.08)}
+  .field input::placeholder{color:#5d5b56}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:#0a0d0f;border:1px solid var(--line);color:#b9b5ad;cursor:pointer;
+    padding:11px 15px;font-size:13px;border-radius:3px;font-family:inherit;transition:.2s;line-height:1.4;text-align:center;
+  }
+  .chip b{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:3px}
+  .chip:hover{border-color:var(--line-strong);color:var(--gold-lt)}
+  .chip.on{background:linear-gradient(120deg,rgba(246,230,184,.18),rgba(216,178,95,.08));border-color:var(--gold);color:var(--gold-lt)}
+  .chip.on b{color:var(--gold)}
+  .submit{
+    width:100%;margin-top:8px;padding:16px;font-size:15px;letter-spacing:.16em;font-weight:700;
+    background:linear-gradient(120deg,#f4e2ae,#cba04a 55%,#8b6927);color:#0d0a05;border:0;border-radius:3px;cursor:pointer;transition:.25s;
+  }
+  .submit:hover{filter:brightness(1.1);box-shadow:0 10px 28px rgba(216,178,95,.2)}
+  .side-card{display:flex;flex-direction:column;gap:20px}
+  .side-card .panel{padding:30px}
+  .ks-box{background:rgba(216,178,95,.06);border:1px dashed var(--line-strong);padding:20px;text-align:center}
+  .ks-box small{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+  .ks-box strong{display:block;font:600 24px Georgia,serif;color:#fff;margin:10px 0 16px;word-break:break-all}
+  .copy-btn{
+    background:none;border:1px solid var(--line-strong);color:var(--gold-lt);cursor:pointer;
+    padding:9px 18px;font-size:12px;letter-spacing:.1em;border-radius:3px;font-family:inherit;transition:.2s;
+  }
+  .copy-btn:hover{background:rgba(216,178,95,.12)}
+  .note{font-size:12px;line-height:2;color:var(--muted)}
+  .note b{color:var(--gold-lt);font-weight:500}
+
+  /* ============ PURCHASE ============ */
+  .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .plan{padding:36px 28px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));position:relative;transition:.3s}
+  .plan.hot{border-color:var(--line-strong);box-shadow:inset 0 0 60px rgba(216,178,95,.05)}
+  .plan.hot::before{content:"推荐";position:absolute;right:0;top:0;background:linear-gradient(120deg,#e9d096,#a97f2c);color:#100c05;font-size:10px;letter-spacing:.14em;padding:6px 12px}
+  .plan small{font-size:11px;letter-spacing:.24em;color:var(--gold)}
+  .plan h3{font-size:23px;font-weight:600;margin:14px 0 8px}
+  .plan .price{font:600 30px Georgia,serif;color:var(--gold-lt);margin-bottom:20px}
+  .plan .price span{font:12px "PingFang SC",sans-serif;color:var(--muted);margin-left:6px}
+  .plan ul{list-style:none;margin-bottom:26px}
+  .plan li{font-size:13px;color:#b9b5ad;line-height:2.2;padding-left:18px;position:relative}
+  .plan li::before{content:"◇";position:absolute;left:0;color:var(--gold)}
+  .plan .btn{width:100%;padding:12px;font-size:13px}
+
+  footer{border-top:1px solid var(--line);text-align:center;padding:34px 20px 44px;color:var(--muted);font-size:12px;line-height:2;position:relative;z-index:1}
+  footer b{color:var(--gold);font-weight:500;letter-spacing:.1em}
+
+  /* ============ MODAL ============ */
+  .mask{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+  .mask.show{display:flex}
+  .modal{width:min(100%,520px);background:linear-gradient(150deg,#151a1f,#0a0d10);border:1px solid var(--line-strong);padding:38px;position:relative;animation:pop .28s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .modal .close{position:absolute;right:16px;top:12px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+  .modal .tick{width:46px;height:46px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:22px;margin-bottom:18px;transform:rotate(45deg)}
+  .modal .tick span{transform:rotate(-45deg)}
+  .modal h3{font-size:22px;margin-bottom:10px}
+  .modal p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:18px}
+  .msg-box{background:#080b0d;border:1px solid var(--line-strong);padding:20px;margin-bottom:18px;font-size:14px;line-height:2;color:#d8d4cc;position:relative}
+  .msg-box::before{content:"预约信息";position:absolute;top:-9px;left:14px;background:#12171c;border:1px solid var(--line-strong);color:var(--gold);font-size:10px;letter-spacing:.16em;padding:2px 10px}
+  .msg-box b{color:var(--gold-lt);font-weight:600}
+  .ks-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px dashed var(--line-strong);background:rgba(216,178,95,.05);padding:14px 16px;margin-bottom:20px}
+  .ks-line small{font-size:11px;letter-spacing:.16em;color:var(--gold)}
+  .ks-line b{display:block;font:600 22px Georgia,serif;color:#fff;margin-top:5px;word-break:break-all}
+  .modal .btn + .btn{margin-top:10px}
+  .modal .btn{width:100%}
+  .modal.cert-modal{width:min(100%,820px);background:#fff;border:2px solid #e04343;padding:30px}
+  .cert-modal .close{color:#999}
+  .cert-head{text-align:center;color:#e04343;font-size:clamp(18px,3vw,24px);font-weight:600;letter-spacing:.14em;margin-bottom:26px}
+  .cert-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .cert-frame{border:2px solid #e04343;min-height:180px;display:grid;place-items:center;color:#e04343;font-size:18px;font-weight:600;background:#fff;letter-spacing:.1em}
+  .cert-frame.info{display:block;background:#1a1a1a;padding:18px 16px;font-size:13px;line-height:1.95;color:#ff7070;font-weight:400;letter-spacing:0}
+  .cert-frame.info b{color:#ff9090;font-weight:600}
+  .cert-modal .ks-line{border-color:#e04343;background:#fff5f5;margin-top:18px;margin-bottom:18px}
+  .cert-modal .ks-line small{color:#e04343}
+  .cert-modal .ks-line b{color:#222}
+  .cert-modal .btn-main{background:linear-gradient(120deg,#f06a6a,#d13a3a 60%,#a32222);color:#fff}
+  @media(max-width:640px){.cert-frames{grid-template-columns:1fr}.cert-frame{min-height:120px}}
+
+  @media(max-width:960px){
+    .hero{grid-template-columns:1fr;text-align:center;padding-top:54px}
+    .hero .eyebrow,.divider,.hero-cta,.hero-stats{justify-content:center}
+    .hero p.lead{margin:0 auto}
+    .art{min-height:400px;order:-1}
+    .art svg{width:min(78%,330px)}
+    .grid,.plans{grid-template-columns:repeat(2,1fr)}
+    .booking-wrap{grid-template-columns:1fr}
+    .side-card{flex-direction:row}
+    .side-card .panel{flex:1}
+  }
+  @media(max-width:640px){
+    header.nav{height:auto;min-height:72px;padding:12px 16px;flex-wrap:wrap;gap:10px}
+    .brand-copy b{font-size:14px}
+    .brand-copy small{font-size:9px}
+    .nav-actions{width:100%;justify-content:flex-end}
+    .nav-link{padding:9px 14px;font-size:12px}
+    .grid,.plans{grid-template-columns:1fr}
+    .side-card{flex-direction:column}
+    .hero-stats{gap:22px}
+    .art .float-tag{right:0;top:6%}
+  }
+
+  @keyframes noticeIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+  .notice-empty{font-size:13px;color:var(--muted);text-align:center;padding:18px}
+
+  /* ============ NOTICE POPUP ============ */
+  .pop-mask{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
+  .pop-mask.show{display:flex}
+  .pop{width:min(100%,560px);background:linear-gradient(150deg,#171d23,#0a0d10);border:1px solid var(--gold);position:relative;box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 50px rgba(216,178,95,.10);animation:popIn .4s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes popIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+  .pop::before,.pop::after{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--gold)}
+  .pop::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+  .pop::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+  .pop-close{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;z-index:2}
+  .pop-close:hover{color:var(--gold-lt)}
+  .pop-head{padding:28px 32px 18px;border-bottom:1px solid var(--line);position:relative}
+  .pop-head small{font-size:10px;letter-spacing:.3em;color:var(--gold)}
+  .pop-head h3{font-size:26px;margin:6px 0 0;font-weight:600;letter-spacing:.08em}
+  .pop-head .live{position:absolute;right:32px;bottom:20px;font-size:10px;letter-spacing:.16em;color:var(--gold)}
+  .pop-head .live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:7px;box-shadow:0 0 10px var(--gold);animation:pulse 1.8s infinite}
+  .pop-body{padding:18px 32px;max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+  .pop-item{border:1px solid var(--line);background:rgba(216,178,95,.04);padding:14px 16px;animation:noticeIn .5s ease both}
+  .pop-item:nth-child(2){animation-delay:.08s}.pop-item:nth-child(3){animation-delay:.16s}.pop-item:nth-child(4){animation-delay:.24s}
+  .pop-item .meta{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+  .pop-item .tag{font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line-strong);padding:2px 9px}
+  .pop-item .tag.hot{background:var(--gold);color:#100c05}
+  .pop-item time{font-size:10px;color:#6f6c66;font-family:Georgia,serif}
+  .pop-item p{font-size:14px;line-height:1.8;color:#d4d0c8}
+  .pop-foot{padding:18px 32px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .pop-foot label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;cursor:pointer}
+  .pop-foot input{accent-color:var(--gold)}
+  .pop-foot .btn{padding:12px 28px}
+  @media(max-width:560px){.pop-head,.pop-body,.pop-foot{padding-left:20px;padding-right:20px}.pop-head h3{font-size:22px}}
+
+  /* ============ DYNAMIC / CERTIFICATE ============ */
+  #particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;perspective:1400px}
+  .cert{
+    position:relative;background:linear-gradient(150deg,#151b20,#0a0d10);
+    border:1px solid var(--line-strong);padding:30px;overflow:hidden;
+    transform-style:preserve-3d;transition:transform .22s ease,box-shadow .25s ease;
+  }
+  .cert::before{content:"";position:absolute;inset:8px;border:1px solid rgba(216,178,95,.15);pointer-events:none}
+  .cert::after{content:"";position:absolute;top:-60%;left:-45%;width:42%;height:220%;background:linear-gradient(90deg,transparent,rgba(246,230,184,.15),transparent);transform:rotate(18deg);transition:left .75s ease;pointer-events:none}
+  .cert:hover::after{left:125%}
+  .cert:hover{box-shadow:0 22px 55px rgba(0,0,0,.55),0 0 34px rgba(216,178,95,.10)}
+  .cert-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;position:relative;z-index:2}
+  .cert-seal{width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:600 15px Georgia,serif;color:var(--gold-lt);box-shadow:0 0 0 5px rgba(216,178,95,.08),inset 0 0 18px rgba(216,178,95,.12);flex:none;transform:translateZ(22px)}
+  .cert h4{font-size:24px;font-weight:600;letter-spacing:.08em;margin:6px 0 3px}
+  .cert .model{font:600 13px Georgia,serif;letter-spacing:.18em;color:var(--gold)}
+  .cert-rows{margin:24px 0 18px;position:relative;z-index:2}
+  .cert-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(216,178,95,.18);font-size:13px}
+  .cert-row span{color:var(--muted);flex:none}
+  .cert-row b{color:#ded9cf;font-weight:500;text-align:right;word-break:break-all}
+  .cert-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:2;margin-bottom:14px}
+  .cert-foot .status{font-size:11px;letter-spacing:.16em;color:var(--gold)}
+  .cert-foot .status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;box-shadow:0 0 10px var(--gold);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+  .cert-thumb{position:relative;z-index:2;cursor:zoom-in;border:1px solid var(--line-strong);padding:6px;background:#050708;width:100%;height:auto;display:block;filter:grayscale(.3) contrast(1.05);transition:.3s}
+  .cert-thumb:hover{filter:none;border-color:var(--gold)}
+  .countdown{display:flex;gap:10px;justify-content:center;margin:26px 0 12px;flex-wrap:wrap}
+  .cd-item{min-width:92px;background:rgba(216,178,95,.05);border:1px solid var(--line);padding:14px 10px;text-align:center}
+  .cd-item b{display:block;font:600 26px Georgia,serif;color:var(--gold-lt)}
+  .cd-item small{font-size:10px;letter-spacing:.2em;color:var(--muted)}
+  .lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.9);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:min(100%,1100px);max-height:88vh;border:1px solid var(--line-strong);box-shadow:0 30px 80px rgba(0,0,0,.8)}
+  .lightbox .lb-close{position:absolute;right:26px;top:20px;background:none;border:1px solid var(--line-strong);color:var(--gold-lt);font-size:22px;width:42px;height:42px;cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:150;background:#11171c;border:1px solid var(--line-strong);color:var(--gold-lt);padding:12px 24px;font-size:13px;letter-spacing:.08em;opacity:0;pointer-events:none;transition:.3s ease;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:760px){.cert-grid{grid-template-columns:1fr}.cd-item{min-width:74px}.cd-item b{font-size:20px}}
 </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge"><span class="dot"></span>部署成功</span>
-    <h1>部署测试页</h1>
-    <p class="sub">如果你能看到这个页面,说明站点已经正确部署并且可以公开访问。页面信息如下,可用于核对访问环境。</p>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="EP电梯首页">
+    <span class="logo-tile"><img src="logo.png" alt="EP电梯 Logo"></span>
+    <span class="brand-copy">
+      <b>Ep电梯，快速安装·便捷使用</b>
+      <small>EP ELEVATOR · PREMIUM</small>
+    </span>
+  </a>
+  <div class="nav-actions">
+    <a class="nav-link ghost" href="#booking">安装预约</a>
+    <a class="nav-link ghost" href="#certificate">合格证</a>
+    <a class="nav-link solid" href="#purchase">购买卫报</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Mini World · Elevator</span>
+      <h1 class="serif gold-text">想在迷你弄一台能动的电梯吗？<br>Ep可进图安装</h1>
+      <p class="lead">
+        专注<em>迷你世界电梯</em>设计、安装与定制。精工轿厢、静音运行、稳固结构，
+        为你的建筑增添一份<em>高级感</em>。近期安装档期开放中，先约先排。
+      </p>
+      <div class="divider"><i></i><span></span><i style="background:linear-gradient(90deg,var(--gold),transparent)"></i></div>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#booking">预约近7天安装 <span>→</span></a>
+        <a class="btn btn-line" href="#purchase">了解购买方式</a>
+      </div>
+      <div class="hero-stats">
+        <div><span>07</span><small>天可约档期</small></div>
+        <div><span>1V1</span><small>专属定制服务</small></div>
+        <div><span>EP</span><small>品牌专属标识</small></div>
+      </div>
+    </div>
+
+    <div class="art">
+        <defs>
+          <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f8ecc8"/><stop offset=".42" stop-color="#c9a24a"/><stop offset="1" stop-color="#6f531f"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1b2329"/><stop offset="1" stop-color="#080b0e"/>
+          </linearGradient>
+          <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#f6e6b8" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+        </defs>
+        <ellipse cx="200" cy="505" rx="146" ry="14" fill="rgba(216,178,95,.18)" filter="url(#soft)"/>
+        <rect x="62" y="28" width="276" height="470" rx="9" fill="#0b0f12" stroke="url(#frame)" stroke-width="3"/>
+        <rect x="74" y="40" width="252" height="446" rx="5" fill="#070a0c" stroke="rgba(216,178,95,.38)"/>
+        <rect x="74" y="40" width="252" height="56" fill="#10161a"/>
+        <rect x="166" y="52" width="68" height="30" rx="3" fill="#040607" stroke="#c9a24a"/>
+        <text x="200" y="74" text-anchor="middle" fill="#f6e6b8" font-size="17" font-family="Georgia,serif" letter-spacing="2">12</text>
+        <text x="200" y="125" text-anchor="middle" fill="#d8b25f" font-size="12" font-family="Georgia,serif" letter-spacing="5">EP · PREMIUM</text>
+        <rect x="88" y="140" width="224" height="330" fill="url(#glass)"/>
+        <rect x="88" y="140" width="110" height="330" fill="#131a1f" stroke="url(#frame)" stroke-width="1.4"/>
+        <rect x="202" y="140" width="110" height="330" fill="#0e1418" stroke="url(#frame)" stroke-width="1.4"/>
+        <rect x="88" y="140" width="224" height="330" fill="url(#shine)"/>
+        <line x1="200" y1="140" x2="200" y2="470" stroke="rgba(216,178,95,.75)" stroke-width="1"/>
+        <path d="M104 168 H188 M212 168 H296 M104 442 H188 M212 442 H296" stroke="rgba(216,178,95,.28)"/>
+        <rect x="182" y="292" width="36" height="6" rx="3" fill="url(#frame)" opacity=".9"/>
+        <rect x="182" y="306" width="36" height="3" rx="1.5" fill="rgba(216,178,95,.4)"/>
+        <rect x="88" y="480" width="224" height="4" fill="url(#frame)" opacity=".65"/>
+        <path d="M62 498 H338" stroke="rgba(216,178,95,.28)"/>
+        <circle cx="200" cy="514" r="2" fill="#d8b25f"/>
+      </svg>
+      <div class="float-tag">INSTALL SLOT<b>近期可约</b></div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div><b>静音</b><small>平稳运行</small></div>
+    <div><b>定制</b><small>尺寸随心</small></div>
+    <div><b>无忧</b><small>安装指导</small></div>
+  </div>
+
+  <section class="block" id="features">
+    <div class="sec-head">
+      <small>WHY CHOOSE EP</small>
+      <h2 class="serif gold-text">细节之处，自见高级</h2>
+      <p>从轿厢外观到运行体验，每一处都为质感服务。为你的迷你世界建筑，配一部真正拿得出手的电梯。</p>
+    </div>
     <div class="grid">
-      <div class="item"><div class="k">页面地址</div><div class="v" id="url">-</div></div>
-      <div class="item"><div class="k">访问时间</div><div class="v" id="time">-</div></div>
-      <div class="item"><div class="k">屏幕尺寸</div><div class="v" id="screen">-</div></div>
-      <div class="item"><div class="k">协议</div><div class="v" id="proto">-</div></div>
-      <div class="item full"><div class="k">User Agent</div><div class="v" id="ua">-</div></div>
+      <div class="card"><div class="num">02</div><h3>平稳静音</h3><p>优化运行结构，升降顺滑低噪，日常出入更舒适，也更适合高层与复式空间。</p></div>
+      <div class="card"><div class="num">03</div><h3>灵活定制</h3><p>轿厢尺寸、开门方向、标识样式可按现场需求沟通调整，专属感一步到位。</p></div>
+      <div class="card"><div class="num">04</div><h3>安心交付</h3><p>提供安装时间预约与一对一对接，流程清晰，进度可跟进，少走弯路。</p></div>
     </div>
-    <div class="footer">
-      <span>Deploy Test Page · 单文件静态站点</span>
-      <span id="status">状态: 运行中</span>
+  </section>
+
+  <section class="block" id="booking" style="padding-top:20px">
+    <div class="sec-head">
+      <small>BOOKING · NEXT 7 DAYS</small>
+      <h2 class="serif gold-text">预约安装时间</h2>
+      <p>仅开放<strong style="color:var(--gold-lt);font-weight:500">近一个星期</strong>的档期。填写迷你号并提交，我们会与你确认具体安排。</p>
     </div>
-  </main>
-  <script>
-    const $ = (id) => document.getElementById(id);
-    $('url').textContent = location.href;
-    $('time').textContent = new Date().toLocaleString('zh-CN', { hour12: false });
-    $('screen').textContent = window.innerWidth + ' × ' + window.innerHeight;
-    $('proto').textContent = location.protocol === 'https:' ? 'HTTPS ✓' : 'HTTP';
-    $('ua').textContent = navigator.userAgent;
-    window.addEventListener('resize', () => {
-      $('screen').textContent = window.innerWidth + ' × ' + window.innerHeight;
+
+    <div class="booking-wrap">
+      <form class="panel" id="bookingForm" novalidate>
+        <h3 class="serif">填写预约信息</h3>
+        <p class="hint">带 <span style="color:var(--gold)">●</span> 为必填项，提交后可一键复制信息，方便加 KS 联系。</p>
+
+        <div class="field">
+          <label>你的迷你号 <em>必填</em></label>
+          <input type="text" id="miniId" inputmode="numeric" placeholder="请输入迷你号（数字）" maxlength="20" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label>安装日期 <em>近7天</em></label>
+          <div class="chips" id="dateChips"></div>
+          <input type="hidden" id="installDate">
+        </div>
+
+        <div class="field">
+          <label>安装时段 <em>必填</em></label>
+          <div class="chips" id="slotChips">
+            <button type="button" class="chip" data-slot="10:00 - 12:00"><b>上午</b>10:00 - 12:00</button>
+            <button type="button" class="chip" data-slot="14:00 - 16:00"><b>下午</b>14:00 - 16:00</button>
+            <button type="button" class="chip" data-slot="19:00 - 21:00"><b>晚间</b>19:00 - 21:00</button>
+          </div>
+          <input type="hidden" id="installSlot">
+        </div>
+
+        <div class="field">
+          <label>意向款式</label>
+          <select id="planSelect">
+            <option value="电梯E10 Pro">电梯 E10 Pro</option>
+            <option value="电梯E11">电梯 E11</option>
+            <option value="电梯E12">电梯 E12</option>
+            <option value="扶梯ES1">扶梯 ES1</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>你的 KS 号 <em style="opacity:.6">选填</em></label>
+          <input type="text" id="myKs" placeholder="方便我们更快联系到你" maxlength="30" autocomplete="off">
+        </div>
+
+        <button type="submit" class="submit">提交预约</button>
+      </form>
+
+      <aside class="side-card">
+        <div class="panel">
+          <h3 class="serif">联系我们</h3>
+          <p class="hint">提交预约后，可通过下方任一方式联系，发送「电梯预约」更快对接。</p>
+          <div class="ks-box">
+            <small>快手号</small>
+            <strong id="ksAccount">2444716837</strong>
+            <button type="button" class="copy-btn" data-copy="ks">复制 KS 号</button>
+          </div>
+          <div class="ks-box" style="margin-top:12px">
+            <small>QQ 邮箱</small>
+            <strong id="qqAccount" style="font-size:19px">3935003656@qq.com</strong>
+            <button type="button" class="copy-btn" data-copy="qq" style="margin-top:12px">复制邮箱</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="serif" style="font-size:18px">预约说明</h3>
+          <p class="note">
+            · 档期按提交顺序安排，<b>先约先排</b>。<br>
+            · 日期与时段请如实选择，如有变动可提前沟通。<br>
+            · 填写迷你号即可完成预约，<b>无需额外注册</b>。<br>
+            · 购买与报价请在 KS 中详聊。
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="purchase" style="padding-top:20px">
+    <div class="sec-head">
+      <small>PURCHASE</small>
+      <h2 class="serif gold-text">购买卫报 · 选购方案</h2>
+      <p>四款在售机型可选，具体配置与报价请在 KS 或 QQ 中沟通确认。选定后可直接在上方预约安装档期。</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <small>ELEVATOR</small><h3 class="serif">电梯 E10 Pro</h3>
+        <div class="price">咨询报价 <span>/ 观景热门</span></div>
+        <ul><li>通透观景设计</li><li>黑金金属描边</li><li>平稳低噪运行</li><li>在保编号可查</li></ul>
+        <a class="btn btn-line" href="#booking" data-plan="电梯E10 Pro">预约安装</a>
+      </div>
+      <div class="plan">
+        <small>ELEVATOR</small><h3 class="serif">电梯 E11</h3>
+        <div class="price">咨询报价 <span>/ 均衡之选</span></div>
+        <ul><li>经典轿厢结构</li><li>高级黑金外观</li><li>尺寸灵活适配</li><li>安装指导支持</li></ul>
+        <a class="btn btn-line" href="#booking" data-plan="电梯E11">预约安装</a>
+      </div>
+      <div class="plan hot">
+        <small>IN WARRANTY</small><h3 class="serif">电梯 E12</h3>
+        <div class="price">咨询报价 <span>/ 在保机型</span></div>
+        <ul><li>黑金尊享外观</li><li>专属单位编号</li><li>平稳运行结构</li><li>一对一服务</li></ul>
+        <a class="btn btn-main" href="#booking" data-plan="电梯E12">预约安装</a>
+      </div>
+      <div class="plan">
+        <small>ESCALATOR</small><h3 class="serif">扶梯 ES1</h3>
+        <div class="price">咨询报价 <span>/ 自动扶梯</span></div>
+        <ul><li>自动扶梯方案</li><li>大客流平稳输送</li><li>现场尺寸沟通</li><li>优先档期协调</li></ul>
+        <a class="btn btn-line" href="#booking" data-plan="扶梯ES1">预约安装</a>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="certificate" style="padding-top:20px">
+    <div class="sec-head">
+      <small>CERTIFICATE · WARRANTY CARD</small>
+      <h2 class="serif gold-text">合格证 · 保修卡</h2>
+      <p>每一台 EP 电梯均配有专属保修信息。以下为在保型号，编号可核对，信息透明可追溯。</p>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="cd-item"><b id="cdDays">--</b><small>剩余天数</small></div>
+      <div class="cd-item"><b id="cdHours">--</b><small>小时</small></div>
+      <div class="cd-item"><b id="cdMins">--</b><small>分钟</small></div>
+      <div class="cd-item"><b id="cdSecs">--</b><small>秒</small></div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin:0 0 38px">保修截止 2027-12-31 23:59 · 倒计时实时更新</p>
+
+    <div class="cert-grid">
+      <article class="cert reveal">
+        <div class="cert-top">
+          <div><div class="cert-seal">EP</div><h4 class="serif">保修卡</h4><div class="model">E12</div></div>
+          <span class="cert-foot status" style="display:inline-block"><i></i>在保</span>
+        </div>
+        <div class="cert-rows">
+          <div class="cert-row"><span>管辖单位</span><b>叛谟电梯有限公司</b></div>
+          <div class="cert-row"><span>到期时间</span><b>2027-12-31 23:59</b></div>
+          <div class="cert-row"><span>建造单位</span><b>叛谟电梯有限公司</b></div>
+          <div class="cert-row"><span>产品型号</span><b>E12</b></div>
+          <div class="cert-row"><span>单位编号</span><b>Ep-E12004</b></div>
+        </div>
+        <div class="cert-foot"><span>欢迎使用叛谟电梯有限公司产品！祝您使用愉快！</span><span class="status"><i></i>有效</span></div>
+        <img class="cert-thumb" src="warranty-E12.jpg" alt="E12 保修卡原图" data-full="warranty-E12.jpg">
+      </article>
+
+      <article class="cert reveal d1">
+        <div class="cert-top">
+          <div><div class="cert-seal">EP</div><h4 class="serif">保修卡</h4><div class="model">E10 Pro</div></div>
+          <span class="cert-foot status" style="display:inline-block"><i></i>在保</span>
+        </div>
+        <div class="cert-rows">
+          <div class="cert-row"><span>管辖单位</span><b>叛谟电梯有限公司</b></div>
+          <div class="cert-row"><span>到期时间</span><b>2027-12-31 23:59</b></div>
+          <div class="cert-row"><span>建造单位</span><b>叛谟电梯有限公司</b></div>
+          <div class="cert-row"><span>产品型号</span><b>E10 Pro</b></div>
+          <div class="cert-row"><span>单位编号</span><b>Ep-E10+0010</b></div>
+        </div>>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>EP ELEVATOR</b> · 迷你世界电梯品牌<br>
+  安装预约开放近 7 天档期 · 填写迷你号并加 KS 联系<br>
+  <span id="footKs">KS：2444716837 · QQ：3935003656@qq.com</span>
+</footer>
+
+<div class="pop-mask" id="noticePop">
+  <div class="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <button class="pop-close" id="npClose" aria-label="关闭">×</button>
+    <div class="pop-head">
+      <small>NOTICE · 最新消息</small>
+      <h3 class="serif gold-text" id="popTitle">最新公告</h3>
+      <span class="live"><i></i>实时同步</span>
+    </div>
+    <div class="pop-body" id="npBody"></div>
+    <div class="pop-foot">
+      <label><input type="checkbox" id="npNoMore">本次浏览不再弹出</label>
+      <button class="btn btn-main" id="npOk">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <img id="lbImg" src="" alt="保修卡原图">
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="mask" id="mask">
+  <div class="modal cert-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="closeModal" aria-label="关闭">×</button>
+    <div class="cert-head" id="modalTitle">用户电梯合格风采</div>
+    <div class="cert-frames">
+      <div class="cert-frame">合格证</div>
+      <div class="cert-frame">合格证</div>
+      <div class="cert-frame info" id="bookingMessage"></div>
+    </div>
+    <div class="ks-line">
+      <div><small>我的快手号</small><b id="modalKs">2444716837</b></div>
+      <button type="button" class="copy-btn" data-copy="ks">复制快手号</button>
+    </div>
+    <button class="btn btn-main" id="copyAll">复制合格证信息</button>
+  </div>
+</div>
+
+<script>
+/* ===== 联系信息（修改这里即可全局生效） ===== */
+var KS_ACCOUNT = '2444716837';
+var QQ_EMAIL = '3935003656@qq.com';
+/* ============================================ */
+
+document.getElementById('ksAccount').textContent = KS_ACCOUNT;
+document.getElementById('qqAccount').textContent = QQ_EMAIL;
+document.getElementById('footKs').textContent = 'KS：' + KS_ACCOUNT + ' · QQ：' + QQ_EMAIL;
+
+/* ===== 公告：固定写在前端，打开页面自动弹出 ===== */
+function escHtml(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+}
+/* 要改公告内容，直接改下面这个数组即可 */
+var ANNOUNCEMENTS = [
+  { type:'公告', content:'近期开放近 7 天安装档期，填写迷你号即可预约，先约先排。', date:todayStr(), pinned:true },
+  { type:'说明', content:'E12 / E10 Pro 保修卡已上线，可在「合格证」板块查看。', date:todayStr(), pinned:false }
+];
+function renderNoticePopup(){
+  var box = document.getElementById('npBody');
+  if (!box) return;
+  box.innerHTML = ANNOUNCEMENTS.map(function(a){
+    return '<div class="pop-item"><div class="meta"><span class="tag' + (a.pinned?' hot':'') + '">' + escHtml(a.type || '公告') + '</span>' +
+           '<time>' + escHtml(a.date || '') + '</time></div><p>' + escHtml(a.content || '') + '</p></div>';
+  }).join('');
+}
+renderNoticePopup();
+
+function closeNoticePop(){
+  if (document.getElementById('npNoMore').checked){
+    try { sessionStorage.setItem('ec_notice_closed','1'); } catch(e){}
+  }
+  document.getElementById('noticePop').classList.remove('show');
+}
+document.getElementById('npClose').addEventListener('click', closeNoticePop);
+document.getElementById('npOk').addEventListener('click', closeNoticePop);
+document.getElementById('noticePop').addEventListener('click', function(e){ if (e.target === this) closeNoticePop(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeNoticePop(); });
+
+var closedNotice = false;
+try { closedNotice = sessionStorage.getItem('ec_notice_closed') === '1'; } catch(e){}
+if (!closedNotice) setTimeout(function(){ document.getElementById('noticePop').classList.add('show'); }, 600);
+
+var weekNames = ['周日',周五','周六'];
+var dateChips = document.getElementById('dateChips');
+var installDate = document.getElementById('installDate');
+var installSlot = document.getElementById('installSlot');
+var bookingText = '';
+
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+for (var i = 0; i < 7; i++) {
+  var d = new Date();
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + i);
+  var value = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  var label = i === 0 ? '今天' : (i === 1 ? '明天' : weekNames[d.getDay()]);
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'chip';
+  btn.dataset.date = value;
+  btn.dataset.label = label;
+  btn.innerHTML = '<b>' + label + '</b>' + (d.getMonth()+1) + '/' + d.getDate();
+  dateChips.appendChild(btn);
+}
+
+function bindChips(container, hiddenInput, key) {
+  container.addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    container.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
+    chip.classList.add('on');
+    hiddenInput.value = chip.dataset[key];
+  });
+}
+bindChips(dateChips, installDate, 'date');
+bindChips(document.getElementById('slotChips'), installSlot, 'slot');
+
+// 方案卡片点击后预选款式
+document.querySelectorAll('[data-plan]').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.getElementById('planSelect').value = a.dataset.plan;
+  });
+});
+
+var mask = document.getElementById('mask');
+function closeModal(){ mask.classList.remove('show'); }
+document.getElementById('closeModal').addEventListener('click', closeModal);
+mask.addEventListener('click', function(e){ if (e.target === mask) closeModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+function copyText(text, onDone) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onDone, fallback);
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); onDone(); } catch(err){ alert('复制失败，请手动复制：\n' + text); }
+    document.body.removeChild(ta);
+  }
+}
+
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var val = b.dataset.copy === 'ks' ? KS_ACCOUNT : QQ_EMAIL;
+    copyText(val, function(){ showToast('已复制：' + val); });
+  });
+});
+
+document.getElementById('bookingForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var mini = document.getElementById('miniId').value.trim();
+  var date = installDate.value;
+  var slot = installSlot.value;
+  var myKs = document.getElementById('myKs').value.trim();
+  var plan = document.getElementById('planSelect').value;
+
+  if (!/^\d{3,20}$/.test(mini)) { showToast('请填写正确的迷你号（3-20 位数字）'); document.getElementById('miniId').focus(); return; }
+  if (!date) { showToast('请选择近 7 天内的安装日期'); dateChips.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  if (!slot) { showToast('请选择安装时段'); return; }
+
+  var labelEl = dateChips.querySelector('[data-date="' + date + '"]');
+  var dateLabel = labelEl ? labelEl.dataset.label + '（' + date + '）' : date;
+
+  var playerKs = myKs || '未填写';
+  var lines = [
+    '用户电梯合格风采',
+    '安装日期：' + dateLabel,
+    '安装时段：' + slot,
+    '意向款式：' + plan,
+    '玩家快手：' + playerKs
+  ];
+  bookingText = lines.join('\n') + '\n我的快手号：' + KS_ACCOUNT;
+  document.getElementById('bookingMessage').innerHTML =
+    '安装日期：<b>' + escHtml(dateLabel) + '</b><br>' +
+    '安装时段：<b>' + escHtml(slot) + '</b><br>' +
+    '意向款式：<b>' + escHtml(plan) + '</b><br>' +
+    '玩家快手：<b>' + escHtml(playerKs) + '</b>';
+  document.getElementById('modalKs').textContent = KS_ACCOUNT;
+
+  mask.classList.add('show');
+});
+
+document.getElementById('copyAll').addEventListener('click', function(){
+  copyText(bookingText, function(){
+    var btn = document.getElementById('copyAll');
+    btn.textContent = '已复制 ✓ 快去快手发给我';
+    setTimeout(function(){ btn.textContent = '复制合格证信息'; }, 2600);
+    showToast('已复制，加上我的快手后把这段发来即可');
+  });
+});
+
+/* ===== 动态效果：提示 / 滚动入场 / 倒计时 / 卡片倾斜 / 原图预览 / 粒子 ===== */
+var toast = document.getElementById('toast');
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2500);
+}
+
+var revealTargets = document.querySelectorAll('.reveal, .sec-head, .card, .plan, .panel');
+if ('IntersectionObserver' in window) {
+  revealTargets.forEach(function(el){ el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
     });
-  </script>
+  }, { threshold:.1 });
+  revealTargets.forEach(function(el){ io.observe(el); });
+} else {
+  revealTargets.forEach(function(el){ el.classList.add('in'); });
+}
+
+var expireAt = new Date('2027-12-31T23:59:59+08:00');
+function tickCountdown(){
+  var diff = expireAt.getTime() - Date.now();
+  var d = 0, h = 0, m = 0, s = 0;
+  if (diff > 0){
+    d = Math.floor(diff / 86400000);
+    h = Math.floor(diff / 3600000) % 24;
+    m = Math.floor(diff / 60000) % 60;
+    s = Math.floor(diff / 1000) % 60;
+  }
+  document.getElementById('cdDays').textContent = pad(d);
+  document.getElementById('cdHours').textContent = pad(h);
+  document.getElementById('cdMins').textContent = pad(m);
+  document.getElementById('cdSecs').textContent = pad(s);
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+document.querySelectorAll('.cert').forEach(function(cert){
+  cert.addEventListener('mousemove', function(e){
+    var r = cert.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - .5;
+    var y = (e.clientY - r.top) / r.height - .5;
+    cert.style.transform = 'rotateY(' + (x*7).toFixed(2) + 'deg) rotateX(' + (-y*7).toFixed(2) + 'deg)';
+  });
+  cert.addEventListener('mouseleave', function(){ cert.style.transform = ''; });
+});
+
+var lb = document.getElementById('lightbox');
+document.querySelectorAll('.cert-thumb').forEach(function(img){
+  img.addEventListener('click', function(){
+    document.getElementById('lbImg').src = img.dataset.full || img.src;
+    lb.classList.add('show');
+  });
+});
+document.getElementById('lbClose').addEventListener('click', function(){ lb.classList.remove('show'); });
+lb.addEventListener('click', function(e){ if (e.target === lb) lb.classList.remove('show'); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('show'); });
+
+var cv = document.getElementById('particles');
+if (cv && cv.getContext){
+  var ctx = cv.getContext('2d'), pts = [];
+  function sizeCanvas(){ cv.width = window.innerWidth; cv.height = window.innerHeight; }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+  for (var i = 0; i < 26; i++){
+    pts.push({ x:Math.random()*cv.width, y:Math.random()*cv.height, r:Math.random()*1.6+.4, s:Math.random()*.35+.1, a:Math.random()*.5+.15 });
+  }
+  function drawParticles(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    pts.forEach(function(p){
+      p.y -= p.s;
+      if (p.y < -6){ p.y = cv.height + 6; p.x = Math.random()*cv.width; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(216,178,95,' + p.a + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+}
+
+</script>
 </body>
 </html>
