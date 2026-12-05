@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>部署测试页</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #1a1d24;
+    --border: #2b303b;
+    --text: #e8eaed;
+    --muted: #9aa0aa;
+    --accent: #4ade80;
+    --accent-soft: rgba(74, 222, 128, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(1200px 600px at 50% -10%, #1b2430 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 620px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(74,222,128,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(74,222,128,.15);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
+  h1 { font-size: 30px; margin: 24px 0 10px; letter-spacing: -.5px; }
+  p.sub { color: var(--muted); line-height: 1.7; font-size: 15px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .item {
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .item .k { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .item .v { font-size: 14px; word-break: break-all; font-variant-numeric: tabular-nums; }
+  .full { grid-column: 1 / -1; }
+  .footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 520px) {
+    .card { padding: 28px 22px; }
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge"><span class="dot"></span>部署成功</span>
+    <h1>部署测试页</h1>
+    <p class="sub">如果你能看到这个页面,说明站点已经正确部署并且可以公开访问。页面信息如下,可用于核对访问环境。</p>
+    <div class="grid">
+      <div class="item"><div class="k">页面地址</div><div class="v" id="url">-</div></div>
+      <div class="item"><div class="k">访问时间</div><div class="v" id="time">-</div></div>
+      <div class="item"><div class="k">屏幕尺寸</div><div class="v" id="screen">-</div></div>
+      <div class="item"><div class="k">协议</div><div class="v" id="proto">-</div></div>
+      <div class="item full"><div class="k">User Agent</div><div class="v" id="ua">-</div></div>
+    </div>
+    <div class="footer">
+      <span>Deploy Test Page · 单文件静态站点</span>
+      <span id="status">状态: 运行中</span>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $('url').textContent = location.href;
+    $('time').textContent = new Date().toLocaleString('zh-CN', { hour12: false });
+    $('screen').textContent = window.innerWidth + ' × ' + window.innerHeight;
+    $('proto').textContent = location.protocol === 'https:' ? 'HTTPS ✓' : 'HTTP';
+    $('ua').textContent = navigator.userAgent;
+    window.addEventListener('resize', () => {
+      $('screen').textContent = window.innerWidth + ' × ' + window.innerHeight;
+    });
+  </script>
+</body>
+</html>
